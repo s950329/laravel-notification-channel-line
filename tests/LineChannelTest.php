@@ -43,6 +43,7 @@ class LineChannelTest extends TestCase
 
         $this->assertCount(1, $requests);
         $request = $requests[0]['request'];
+        $this->assertSame('POST', $request->getMethod());
         $this->assertSame('https://api.line.me/v2/bot/message/push', (string) $request->getUri());
         $this->assertSame('Bearer config_token', $request->getHeaderLine('Authorization'));
         $this->assertSame([
