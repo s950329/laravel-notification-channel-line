@@ -35,6 +35,9 @@ jobs:
           coverage: pcov
 
       - name: Install dependencies
+        env:
+          # Every Laravel 10 and 11 release has a published advisory, so Composer refuses to install them.
+          COMPOSER_POLICY_ADVISORIES_BLOCK: '0'
         run: composer update --with "laravel/framework:^${{ matrix.laravel }}.0" --prefer-dist --no-interaction --no-progress
 
       - name: Execute tests
