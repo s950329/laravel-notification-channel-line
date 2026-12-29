@@ -2,6 +2,10 @@
 
 All notable changes to `laravel-notification-channel-line` will be documented in this file
 
+## 1.4.0 - 2026-12-29
+
+- Added support for Laravel 13
+
 ## 1.3.0 - 2025-05-19
 
 - Added support for LINE Flex Message
