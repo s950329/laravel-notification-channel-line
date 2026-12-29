@@ -41,12 +41,11 @@ class LineChannel
             return null;
         }
 
-        if ($message->getFrom()) {
-            $this->line->setToken($message->getFrom());
-        }
+        // The channel instance is reused, so a per-message token must not change the shared client.
+        $line = $message->getFrom() ? (clone $this->line)->setToken($message->getFrom()) : $this->line;
 
         try {
-            $response = $this->sendMessage($to, $message);
+            $response = $this->sendMessage($line, $to, $message);
         } catch (ClientException $exception) {
             throw CouldNotSendNotification::lineRespondedWithAnError($exception);
         } catch (Exception $exception) {
@@ -57,12 +56,13 @@ class LineChannel
     }
 
     /**
+     * @param  \LeoChien\LaravelNotificationChannelLine\Line  $line
      * @param  string  $to
      * @param  \LeoChien\LaravelNotificationChannelLine\LINEMessage  $message
      * @return void
      */
-    private function sendMessage(string $to, LineMessage $message): void
+    private function sendMessage(Line $line, string $to, LineMessage $message): void
     {
-        $this->line->sendMessage($to, $message->toArray());
+        $line->sendMessage($to, $message->toArray());
     }
 }
