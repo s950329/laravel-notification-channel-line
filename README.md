@@ -6,7 +6,7 @@
 
 ## Introduction
 
-This package makes it easy to send notifications using [LINE](https://line.me/) with Laravel 5.6+. 
+This package makes it easy to send notifications using [LINE](https://line.me/) with Laravel 10, 11, 12 and 13.
 
 ## Contents
 

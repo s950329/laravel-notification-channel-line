@@ -8,11 +8,20 @@ jobs:
   tests:
     runs-on: ubuntu-latest
     strategy:
-      fail-fast: true
+      fail-fast: false
       matrix:
-        php: [8.1, 8.2, 8.3]
+        php: ['8.1', '8.2', '8.3', '8.4', '8.5']
+        laravel: ['10', '11', '12', '13']
+        exclude:
+          - { php: '8.1', laravel: '11' }
+          - { php: '8.1', laravel: '12' }
+          - { php: '8.1', laravel: '13' }
+          - { php: '8.2', laravel: '13' }
+          - { php: '8.4', laravel: '10' }
+          - { php: '8.5', laravel: '10' }
+          - { php: '8.5', laravel: '11' }
 
-    name: Tests on PHP ${{ matrix.php }} - ${{ matrix.stability }}
+    name: Tests on PHP ${{ matrix.php }} - Laravel ${{ matrix.laravel }}
 
     steps:
       - name: Checkout code
@@ -26,7 +35,7 @@ jobs:
           coverage: pcov
 
       - name: Install dependencies
-        run: composer update --prefer-source --no-interaction --no-progress
+        run: composer update --with "laravel/framework:^${{ matrix.laravel }}.0" --prefer-dist --no-interaction --no-progress
 
       - name: Execute tests
         run: vendor/bin/phpunit
